@@ -8,3 +8,10 @@ wheels/
 
 # Virtual environments
 .venv
+
+
+IMDB*Dataset.csv
+presentation.pptx
+~$presentation.pptx
+__marimo__/
+
