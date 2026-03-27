@@ -147,14 +147,39 @@ def _():
 
 @app.cell
 def _(model, vectorizer):
-    # change the review here
-    review = "This film was a triumph! The acting was terrific and I still have the soundtrack stuck in my head"
+    positive_review = "This film was a triumph! The acting was terrific and I still have the soundtrack stuck in my head"
 
     # output the neural network prediction of the review sentiment
-    X_review = vectorizer.transform([review])
+    X_positive_review = vectorizer.transform([positive_review])
     mo.md(f'''
-    The review: **"{review}"**.  
-    The Neural Network predicts this review is: **{model.predict(X_review)[0]}**.
+    The review: **"{positive_review}"**.  
+    The Neural Network predicts this review is: **{model.predict(X_positive_review)[0]}**.
+    ''')
+    return
+
+
+@app.cell
+def _(model, vectorizer):
+    negative_review = "One of the worst film's I've ever seen, I think I fell asleep halfway through it was so dull"
+
+    # output the neural network prediction of the review sentiment
+    X_negative_review = vectorizer.transform([negative_review])
+    mo.md(f'''
+    The review: **"{negative_review}"**.  
+    The Neural Network predicts this review is: **{model.predict(X_negative_review)[0]}**.
+    ''')
+    return
+
+
+@app.cell
+def _(model, vectorizer):
+    neutral_review = "I guess it was good, some great acting but the plot was pretty boring"
+
+    # output the neural network prediction of the review sentiment
+    X_neutral_review = vectorizer.transform([neutral_review])
+    mo.md(f'''
+    The review: **"{neutral_review}"**.  
+    The Neural Network predicts this review is: **{model.predict(X_neutral_review)[0]}**.
     ''')
     return
 
