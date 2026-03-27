@@ -106,7 +106,7 @@ def _(X_train, y_train):
     return (model,)
 
 
-@app.cell(hide_code=True)
+@app.cell
 def _(model):
     loss_curve_df = pl.DataFrame(model.loss_curve_)
     loss_curve_df = loss_curve_df.rename({"column_0":"Loss Function"})
@@ -156,11 +156,6 @@ def _(model, vectorizer):
     The review: **"{review}"**.  
     The Neural Network predicts this review is: **{model.predict(X_review)[0]}**.
     ''')
-    return
-
-
-@app.cell
-def _():
     return
 
 
