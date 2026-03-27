@@ -148,13 +148,13 @@ def _():
 @app.cell
 def _(model, vectorizer):
     # change the review here
-    review = "This film was awful"
+    review = "This film was a triumph! The acting was terrific and I still have the soundtrack stuck in my head"
 
     # output the neural network prediction of the review sentiment
     X_review = vectorizer.transform([review])
     mo.md(f'''
-    The review: "{review}".  
-    The Neural Network predicts this review is **{model.predict(X_review)[0]}**.
+    The review: **"{review}"**.  
+    The Neural Network predicts this review is: **{model.predict(X_review)[0]}**.
     ''')
     return
 
