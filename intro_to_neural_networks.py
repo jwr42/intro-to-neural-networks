@@ -11,6 +11,7 @@ with app.setup:
     from sklearn.model_selection import train_test_split
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.neural_network import MLPClassifier
+    import kagglehub
 
 
 @app.cell(hide_code=True)
@@ -39,8 +40,11 @@ def _():
 
 @app.cell
 def _():
+    # Download latest version
+    DATA_PATH = kagglehub.dataset_download("lakshmi25npathi/imdb-dataset-of-50k-movie-reviews")
+
     # dataset source: https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews
-    df = pl.read_csv("IMDB Dataset.csv")
+    df = pl.read_csv(DATA_PATH + "\\IMDB Dataset.csv")
 
     # inspect a sample of 5 reviews
     df.sample(5)
@@ -125,7 +129,7 @@ def _():
 
 @app.cell
 def _(X_test, model, y_test):
-    print(f"Neural Network accuracy score: {model.score(X_test, y_test) * 100:.1f}%")
+    mo.md(f"Neural Network accuracy score: **{model.score(X_test, y_test) * 100:.1f}%**")
     return
 
 
@@ -144,11 +148,14 @@ def _():
 @app.cell
 def _(model, vectorizer):
     # change the review here
-    review = "This film was pretty good"
+    review = "This film was awful"
 
     # output the neural network prediction of the review sentiment
     X_review = vectorizer.transform([review])
-    mo.md(f'The review: "{review}". The Neural Network predicts this review is **{model.predict(X_review)[0]}**.')
+    mo.md(f'''
+    The review: "{review}".  
+    The Neural Network predicts this review is **{model.predict(X_review)[0]}**.
+    ''')
     return
 
 
